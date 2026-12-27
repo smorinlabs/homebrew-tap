@@ -69,7 +69,7 @@ jobs:
             exit 0
           fi
           printf '%s\n' "$files"
-          if printf '%s\n' "$files" | grep -qE '^(Formula/|\.github/workflows/tests\.yml$)'; then
+          if grep -qE '^(Formula/|\.github/workflows/tests\.yml$)' <<< "$files"; then
             echo "formulae=true" >> "$GITHUB_OUTPUT"
           else
             echo "formulae=false" >> "$GITHUB_OUTPUT"
